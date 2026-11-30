@@ -402,11 +402,9 @@
         const ytChannel = url.match(/youtube\.com\/@([\w-]+)/);
         if (ytChannel) return 'vnd.youtube://www.youtube.com/@' + ytChannel[1];
 
-        // Instagram: perfil  (instagram.com/USERNAME/ — sin /reel/ ni /p/)
-        const igProfile = url.match(/instagram\.com\/(?!reel|p\/)([A-Za-z0-9._]+)\/?(?:[?#]|$)/);
-        if (igProfile) return 'instagram://user?username=' + igProfile[1];
-
-        // Instagram reels/posts → Universal Links de iOS lo gestionan solo
+        // Instagram (perfil, reels, posts) → dejar que el enlace normal / Universal Links actúen.
+        // El intento previo de abrir la app vía esquema personalizado fallaba en varios
+        // navegadores móviles (el window.open de refuerzo llega tarde y lo bloquean como popup).
         return null;
     }
 
